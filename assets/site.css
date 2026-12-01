@@ -502,3 +502,9 @@ html[data-theme=light] .meta img.logo-light{display:inline-block}
 html[data-theme=light] .persona{background:var(--card);color:var(--ink)}
 html[data-theme=light] .persona .k,html[data-theme=light] .persona strong,html[data-theme=light] .persona h5{color:var(--ink)}
 html[data-theme=light] .persona .tags span{background:#e2ddda;color:var(--ink)}
+
+.lang-hint{position:absolute;right:-6px;top:calc(100% + 12px);z-index:61;padding:8px 13px;border-radius:999px;background:#22242a;color:var(--ink);font:500 13px/1 Satoshi,var(--cjk),sans-serif;letter-spacing:.02em;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .35s cubic-bezier(.3,1.4,.5,1);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.lang-hint::before{content:"";position:absolute;right:20px;top:-5px;width:10px;height:10px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.lang-hint.on{opacity:1;transform:none;animation:hintBob 1.6s ease-in-out .4s 3}
+@keyframes hintBob{0%,100%{transform:none}50%{transform:translateY(3px)}}
+html[data-theme=light] .lang-hint{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.1)}

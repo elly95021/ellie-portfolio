@@ -50,6 +50,16 @@
     const close = () => { w.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
     btn.addEventListener('click', e => { e.stopPropagation(); const o = !w.classList.contains('open'); w.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); });
     document.addEventListener('click', e => { if (!w.contains(e.target)) close(); });
+    /* first-visit hint pointing at the language switch */
+    try { if (!localStorage.getItem('langHint')) {
+      const hint = document.createElement('div'); hint.className = 'lang-hint'; hint.setAttribute('role', 'status');
+      hint.textContent = ZH ? 'Also in English' : '也有中文版喔'; w.appendChild(hint);
+      const hide = () => { hint.classList.remove('on'); setTimeout(() => hint.remove(), 400); removeEventListener('scroll', hide); document.removeEventListener('pointerdown', hide); };
+      (window.__introWait || Promise.resolve()).then(() => setTimeout(() => {
+        localStorage.setItem('langHint', '1'); hint.classList.add('on');
+        addEventListener('scroll', hide, { passive: true, once: true }); document.addEventListener('pointerdown', hide, { once: true }); setTimeout(hide, 6000);
+      }, 900));
+    } } catch (e) {}
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   });
   /* smooth scroll */
